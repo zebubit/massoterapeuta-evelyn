@@ -978,6 +978,26 @@
 .link--empresas .link__title { color: #F0DFBE; }
 
 </style>
+<style id="cg-css">
+.cg{--cg-ink:#3D1F5A;--cg-rose:#8F5B57;--cg-line:rgba(143,91,87,.22);max-width:520px;margin:0 auto}
+.cg-tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.cg-tab{font:500 .8rem/1 'Jost',system-ui,sans-serif;letter-spacing:.04em;padding:.6rem .9rem;border-radius:40px;border:1px solid var(--cg-line);background:#fff;color:var(--cg-rose);cursor:pointer}
+.cg-tab[aria-selected="true"]{background:var(--cg-ink);border-color:var(--cg-ink);color:#fff}
+.cg-view{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 18px 44px rgba(61,31,90,.16);background:#F4EAE2}
+.cg-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cg-track::-webkit-scrollbar{display:none}
+.cg-track img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:4/5;scroll-snap-align:center;display:block}
+.cg-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:var(--cg-ink);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.cg-prev{left:10px}.cg-next{right:10px}
+.cg-nav[disabled]{opacity:0;pointer-events:none}
+.cg-dots{display:flex;gap:7px;justify-content:center;margin-top:12px}
+.cg-dots i{width:7px;height:7px;border-radius:50%;background:var(--cg-line);transition:width .25s}
+.cg-dots i.on{width:22px;border-radius:4px;background:var(--cg-rose)}
+.cg-share{display:block;text-align:center;margin-top:10px;font:400 .85rem 'Jost',system-ui,sans-serif;color:var(--cg-rose)}
+.cg--dark .cg-tab[aria-selected="true"]{background:#D9B779;border-color:#D9B779;color:#2A1733}
+.cg--dark .cg-share{color:#E9D3CE}
+.cg--dark .cg-dots i{background:rgba(255,255,255,.28)}.cg--dark .cg-dots i.on{background:#D9B779}
+</style>
 </head>
 <body>
 
@@ -1029,6 +1049,18 @@
       <svg class="link__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
     </a>
   </nav>
+
+  <section aria-label="Conteúdos sobre massagem oncológica" style="margin:0 0 22px">
+    <div style="text-align:center;font:500 .72rem 'Jost',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8F5B57;margin-bottom:10px">Massagem oncológica · arraste</div>
+    <div class="cg cg--dark" id="carrosseisOnco">
+  <div class="cg-tabs" role="tablist" aria-label="Conteúdos sobre massagem oncológica"><button class="cg-tab" type="button" role="tab" data-deck="mito" aria-selected="true">Mito ou verdade</button><button class="cg-tab" type="button" role="tab" data-deck="duvidas" aria-selected="false">Dúvidas na quimio</button><button class="cg-tab" type="button" role="tab" data-deck="toque" aria-selected="false">O toque que cuida</button></div>
+  <div class="cg-view"><div class="cg-track" tabindex="0" aria-live="polite"></div>
+    <button class="cg-nav cg-prev" type="button" aria-label="Slide anterior">‹</button>
+    <button class="cg-nav cg-next" type="button" aria-label="Próximo slide">›</button></div>
+  <div class="cg-dots" aria-hidden="true"></div>
+  <a class="cg-share" href="https://instagram.com/massoterapeutaevelyn" target="_blank" rel="noopener">Veja mais no Instagram @massoterapeutaevelyn</a>
+</div>
+  </section>
 
   <div class="promo-card" id="promoCard" role="button" tabindex="0" aria-label="Promoção especial de Natal · ver detalhes">
     <div class="promo-card__thumb">
@@ -1456,5 +1488,37 @@
 })();
 </script>
 
+<script id="cg-js">
+(function(){
+  var box=document.getElementById('carrosseisOnco'); if(!box) return;
+  var ALT={mito:'Massagem espalha o câncer? Mito ou verdade',duvidas:'Posso fazer massagem durante a quimio?',toque:'Quando foi a última vez que te tocaram sem agulha?'};
+  var track=box.querySelector('.cg-track'), dots=box.querySelector('.cg-dots'),
+      prev=box.querySelector('.cg-prev'), next=box.querySelector('.cg-next'), N=7;
+  function load(deck){
+    var h='', d='';
+    for(var i=1;i<=N;i++){
+      h+='<img src="images/carrosseis/'+deck+'-'+i+'.webp" width="1080" height="1350" loading="'+(i<3?'eager':'lazy')+'" alt="'+(i==1?ALT[deck]:'Slide '+i+' de '+N)+'">';
+      d+='<i'+(i==1?' class="on"':'')+'></i>';
+    }
+    track.innerHTML=h; dots.innerHTML=d; track.scrollLeft=0; upd();
+  }
+  function idx(){return Math.round(track.scrollLeft/track.clientWidth);}
+  function upd(){
+    var k=idx(); [].forEach.call(dots.children,function(e,i){e.className=i==k?'on':'';});
+    prev.disabled=k<=0; next.disabled=k>=N-1;
+  }
+  function go(s){track.scrollTo({left:(idx()+s)*track.clientWidth,behavior:'smooth'});}
+  prev.onclick=function(){go(-1)}; next.onclick=function(){go(1)};
+  track.addEventListener('scroll',function(){clearTimeout(track._t);track._t=setTimeout(upd,60);},{passive:true});
+  track.addEventListener('keydown',function(e){if(e.key=='ArrowRight')go(1);if(e.key=='ArrowLeft')go(-1);});
+  [].forEach.call(box.querySelectorAll('.cg-tab'),function(b){
+    b.onclick=function(){
+      [].forEach.call(box.querySelectorAll('.cg-tab'),function(x){x.setAttribute('aria-selected','false')});
+      b.setAttribute('aria-selected','true'); load(b.dataset.deck);
+    };
+  });
+  load('mito');
+})();
+</script>
 </body>
 </html>
