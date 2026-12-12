@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /images/
 Disallow: /VIDEOS/
 
 Sitemap: https://evelynaguirre.com/sitemap.xml
