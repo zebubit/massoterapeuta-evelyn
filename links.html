@@ -193,23 +193,42 @@
     font-weight: 400;
     line-height: 1.5;
   }
+  @property --giro { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
   .aviso-homens__cta {
+    position: relative;
+    isolation: isolate;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.4rem;
-    min-height: 44px;
-    margin-top: 0.9rem;
-    padding: 0.5rem 1.2rem;
-    border: 1.5px solid #fff;
+    min-height: 50px;
+    margin-top: 1.3rem;
+    padding: 0.6rem clamp(1rem, 4vw, 1.6rem);
     border-radius: 100px;
-    color: #fff;
-    font-size: 0.85rem;
-    font-weight: 600;
+    color: #8E1512;
+    font-size: clamp(0.95rem, 4.2vw, 1.05rem);
+    font-weight: 700;
+    text-align: center;
     text-decoration: none;
-    transition: background 0.3s var(--ease), color 0.3s var(--ease);
   }
-  .aviso-homens__cta:hover { background: #fff; color: #8E1512; }
+  .aviso-homens__cta::before, .aviso-homens__cta::after { content: ''; position: absolute; border-radius: 100px; }
+  .aviso-homens__cta::before {
+    z-index: -2;
+    inset: -5px;
+    background: conic-gradient(from var(--giro), #FFD94A 0 14%, #E7352B 26% 38%, #FFD94A 50% 64%, #E7352B 76% 88%, #FFD94A 100%);
+    animation: botaoGiro 2.4s linear infinite, botaoSonar 1.8s ease-out infinite;
+  }
+  .aviso-homens__cta::after { z-index: -1; inset: 0; background: #fff; transition: background 0.25s; }
+  .aviso-homens__cta:hover::after { background: #FFE9A3; }
+  .aviso-homens__cta:focus-visible { outline: 3px solid #fff; outline-offset: 8px; }
+  @keyframes botaoGiro { to { --giro: 360deg; } }
+  @keyframes botaoSonar {
+    0% { box-shadow: 0 0 0 0 rgba(255, 217, 74, 0.95), 0 0 0 0 rgba(255, 217, 74, 0); }
+    30% { box-shadow: 0 0 0 11px rgba(255, 217, 74, 0.55), 0 0 0 0 rgba(255, 217, 74, 0.95); }
+    70% { box-shadow: 0 0 0 26px rgba(255, 217, 74, 0), 0 0 0 14px rgba(255, 217, 74, 0.5); }
+    100% { box-shadow: 0 0 0 26px rgba(255, 217, 74, 0), 0 0 0 26px rgba(255, 217, 74, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) { .aviso-homens__cta::before { animation: none; } }
 
   .stats-row {
     display: inline-flex;
