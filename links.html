@@ -219,6 +219,7 @@
     animation: botaoGiro 2.4s linear infinite, botaoSonar 1.8s ease-out infinite;
   }
   .aviso-homens__cta::after { z-index: -1; inset: 0; background: #fff; transition: background 0.25s; }
+  .aviso-homens__cta--topo { margin-top: 1.9rem; font-size: 1.15rem; }
   .aviso-homens__cta:hover::after { background: #FFE9A3; }
   .aviso-homens__cta:focus-visible { outline: 3px solid #fff; outline-offset: 8px; }
   @keyframes botaoGiro { to { --giro: 360deg; } }
@@ -1056,19 +1057,11 @@
       <span><strong>Atendimento</strong> personalizado</span>
     </div>
 
-    <div class="aviso-homens" role="note" aria-label="Aviso importante para homens">
-      <div class="aviso-homens__title">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        Atenção, homens
-      </div>
-      <p class="aviso-homens__regra">Atendimento masculino somente com indicação de uma paciente.</p>
-      <p class="aviso-homens__nao">NÃO realizo massagem sensual nem erótica.</p>
-      <p class="aviso-homens__texto">Meu trabalho é exclusivamente terapêutico. Única exceção à indicação: colaboradores de empresas com contrato de parceria.</p>
-      <a href="atencao-homens" class="aviso-homens__cta">
-        Ler condições completas
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-      </a>
-    </div>
+    <a href="atencao-homens" class="aviso-homens__cta aviso-homens__cta--topo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Atenção, homens
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
   </header>
 
   <nav class="links" aria-label="Destaque" style="margin-bottom:14px">
@@ -1296,6 +1289,20 @@
     </a>
 
   </nav>
+
+  <div class="aviso-homens" role="note" aria-label="Aviso importante para homens">
+    <div class="aviso-homens__title">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Atenção, homens
+    </div>
+    <p class="aviso-homens__regra">Atendimento masculino somente com indicação de uma paciente.</p>
+    <p class="aviso-homens__nao">NÃO realizo massagem sensual nem erótica.</p>
+    <p class="aviso-homens__texto">Meu trabalho é exclusivamente terapêutico. Única exceção à indicação: colaboradores de empresas com contrato de parceria.</p>
+    <a href="atencao-homens" class="aviso-homens__cta">
+      Ler condições completas
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+  </div>
 
   <div class="links-section-title">Mais</div>
 
