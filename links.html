@@ -140,79 +140,76 @@
   }
 
   .aviso-homens {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.8rem;
-    background: rgba(192, 57, 43, 0.10);
-    border: 1px solid rgba(231, 76, 60, 0.32);
-    border-radius: 12px;
-    padding: 0.9rem 1rem;
+    background: linear-gradient(160deg, #B3201A 0%, #8E1512 100%);
+    border: 2px solid #FFD9D2;
+    border-radius: 16px;
+    padding: 1.2rem 1.1rem 1.25rem;
     margin: 1.6rem 0 0;
-    text-align: left;
+    text-align: center;
+    color: #fff;
+    font-family: var(--sans);
     opacity: 0;
     transform: translateY(20px);
-    animation: fadeUp 0.7s var(--ease) 0.35s forwards;
+    animation: fadeUp 0.7s var(--ease) 0.35s forwards, avisoPulso 2.4s ease-out 1.2s infinite;
   }
-  .aviso-homens__icon {
-    flex-shrink: 0;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: rgba(231, 76, 60, 0.18);
-    color: #ff6b5b;
-    display: grid;
-    place-items: center;
-    font-size: 0.95rem;
-    line-height: 1;
-    font-weight: 500;
+  @keyframes avisoPulso {
+    0% { box-shadow: 0 0 0 0 rgba(255, 90, 72, 0.65); }
+    70%, 100% { box-shadow: 0 0 0 16px rgba(255, 90, 72, 0); }
   }
-  .aviso-homens__body {
-    flex: 1;
-    font-size: 0.78rem;
-    line-height: 1.6;
-    color: rgba(253, 248, 244, 0.78);
-    font-family: var(--sans);
-    font-weight: 300;
+  @media (prefers-reduced-motion: reduce) {
+    .aviso-homens { animation: none; opacity: 1; transform: none; }
   }
   .aviso-homens__title {
-    display: block;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 0.95rem;
-    color: #ff8b7a;
-    margin-bottom: 0.25rem;
-    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    font-size: clamp(1.05rem, 5.4vw, 1.3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
   }
-  .aviso-homens__body strong {
-    color: var(--lavender);
-    font-weight: 500;
+  .aviso-homens__title svg { flex-shrink: 0; }
+  .aviso-homens__regra {
+    margin-top: 0.8rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .aviso-homens__nao {
+    margin-top: 0.8rem;
+    padding: 0.75rem 0.8rem;
+    background: #fff;
+    border-radius: 10px;
+    color: #8E1512;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .aviso-homens__texto {
+    margin-top: 0.85rem;
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.5;
   }
   .aviso-homens__cta {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.4rem;
-    margin-top: 0.6rem;
-    padding: 0.42rem 0.85rem;
-    background: rgba(231, 76, 60, 0.12);
-    border: 1px solid rgba(231, 76, 60, 0.35);
+    min-height: 44px;
+    margin-top: 0.9rem;
+    padding: 0.5rem 1.2rem;
+    border: 1.5px solid #fff;
     border-radius: 100px;
-    color: #ff8b7a;
-    font-family: var(--sans);
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
     text-decoration: none;
-    transition: all 0.3s var(--ease);
+    transition: background 0.3s var(--ease), color 0.3s var(--ease);
   }
-  .aviso-homens__cta:hover {
-    background: rgba(231, 76, 60, 0.22);
-    border-color: #ff6b5b;
-    color: var(--cream);
-    transform: translateY(-1px);
-  }
-  .aviso-homens__cta svg { transition: transform 0.3s var(--ease); }
-  .aviso-homens__cta:hover svg { transform: translateX(3px); }
+  .aviso-homens__cta:hover { background: #fff; color: #8E1512; }
 
   .stats-row {
     display: inline-flex;
@@ -1040,18 +1037,18 @@
       <span><strong>Atendimento</strong> personalizado</span>
     </div>
 
-    <div class="aviso-homens" role="note" aria-label="Aviso importante para pacientes homens">
-      <div class="aviso-homens__icon" aria-hidden="true">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <div class="aviso-homens" role="note" aria-label="Aviso importante para homens">
+      <div class="aviso-homens__title">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Atenção, homens
       </div>
-      <div class="aviso-homens__body">
-        <span class="aviso-homens__title">Atenção · Pacientes homens</span>
-        Atendimento masculino <strong>somente mediante indicação</strong> de uma paciente que já passou pelo meu trabalho — <strong>exceto em contrato de parceria com empresa</strong>, em que os colaboradores são atendidos normalmente. Ofereço exclusivamente <strong>massagens terapêuticas</strong> de alto cuidado. Não realizo massagens sensuais nem eróticas.
-        <a href="atencao-homens" class="aviso-homens__cta">
-          Ler condições completas
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-        </a>
-      </div>
+      <p class="aviso-homens__regra">Atendimento masculino somente com indicação de uma paciente.</p>
+      <p class="aviso-homens__nao">NÃO realizo massagem sensual nem erótica.</p>
+      <p class="aviso-homens__texto">Meu trabalho é exclusivamente terapêutico. Única exceção à indicação: colaboradores de empresas com contrato de parceria.</p>
+      <a href="atencao-homens" class="aviso-homens__cta">
+        Ler condições completas
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
     </div>
   </header>
 
@@ -1330,16 +1327,6 @@
     <div class="bio-cta__body">
       <div class="bio-cta__title">Feito pela <span style="color:#e6bd4f">Zebubit</span> <span class="gratis-pisca">PERSONALIZADA</span></div>
       <div class="bio-cta__sub">feita à mão pra você</div>
-    </div>
-  </a>
-
-  <a class="bio-cta" href="https://biovenda.app.br/ref/evelynaguirre" target="_blank" rel="noopener">
-    <span class="bio-cta__icon">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z"/></svg>
-    </span>
-    <div class="bio-cta__body">
-      <div class="bio-cta__title">Ou crie a sua no <span style="color:#C8FF00;font-style:normal">BioVenda</span> <span class="gratis-pisca">GRÁTIS</span></div>
-      <div class="bio-cta__sub">Crie o seu em 2 minutos</div>
     </div>
   </a>
 
