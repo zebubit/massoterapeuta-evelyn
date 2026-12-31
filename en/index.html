@@ -1397,6 +1397,21 @@ nav.lang .lang-sep { color: rgba(197,168,224,.4); }
 @media (max-width: 900px) { #mainNav > nav.lang { display: none; } }
 @media (min-width: 901px) and (max-width: 1100px) { .nav-links, .nav-cta, #mainNav > nav.lang { display: none; } .nav-hamburger { display: flex; } .nav-atencao { margin-left: auto; margin-right: 1.2rem; } }
 @media (min-width: 1101px) and (max-width: 1240px) { .nav-links { gap: 1.2rem; } .nav-links a { white-space: nowrap; } }
+/* Na imprensa */
+.imprensa{padding:3rem 6vw 1.5rem}
+.imprensa__box{position:relative;overflow:hidden;max-width:1040px;margin:0 auto;background:#FDF8F4;color:#3D1F5A;border-radius:22px;padding:3rem 2.6rem 2.4rem;display:grid;grid-template-columns:250px minmax(0,1fr);gap:2.8rem;align-items:center}
+.imprensa__box::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:linear-gradient(90deg,#d8433b,#ee8a2f,#f3c93f,#4fa866,#3f86c9,#4b4fa3,#8a4fb0)}
+.imprensa img{display:block;width:100%;max-width:250px;aspect-ratio:1;height:auto;object-fit:cover;object-position:50% 12%;border-radius:50%;border:4px solid #D9B779;margin:0 auto}
+.imprensa__selo{display:block;font-size:.95rem;font-weight:500;color:#6B3F8B;margin:0 0 .5rem}
+.imprensa h2{font-family:var(--serif);font-weight:500;color:#3D1F5A;line-height:1.12;margin:0 0 1rem;font-size:clamp(1.9rem,3.4vw,2.8rem);text-wrap:balance}
+.imprensa p{color:#3b2a4d;font-size:1.08rem;line-height:1.65;margin:0 0 1rem}
+.imprensa blockquote{margin:0 0 1.5rem;padding:0 0 0 1.1rem;border-left:3px solid #D9B779;font-family:var(--serif);font-style:italic;font-size:1.55rem;line-height:1.35;color:#6B3F8B}
+.imprensa blockquote cite{display:block;font-family:var(--sans,inherit);font-style:normal;font-size:.95rem;color:#5b4a6d;margin-top:.35rem}
+.imprensa__links{display:flex;flex-wrap:wrap;gap:.8rem}
+.imprensa__links a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.4rem;border-radius:99px;border:1.5px solid #6B3F8B;color:#6B3F8B;text-decoration:none;font-size:1rem;font-weight:500;text-align:center}
+.imprensa__links a:first-child{background:#6B3F8B;color:#fff}
+.imprensa__links a:focus-visible{outline:3px solid #D9B779;outline-offset:3px}
+@media(max-width:860px){.imprensa__box{grid-template-columns:1fr;gap:1.4rem;padding:2.3rem 1.3rem 1.7rem;text-align:center}.imprensa img{max-width:170px}.imprensa blockquote{border-left:0;border-top:2px solid #D9B779;padding:1rem 0 0}.imprensa__links{flex-direction:column}}
 /* Mensagem de Ano Novo 2027 (classe .natal reaproveitada) */
 .natal__box{background:linear-gradient(150deg,#3D1F5A,#1c0a22 75%);border:1px solid rgba(217,183,121,.45);border-radius:22px;max-width:1040px;margin:0 auto;padding:2rem;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:3rem;align-items:center}
 .natal img{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;border-radius:14px}
@@ -1497,6 +1512,20 @@ nav.lang .lang-sep { color: rgba(197,168,224,.4); }
       <p>Thank you for every session we shared in 2026. Each one was a story you trusted to my hands, and I hold them all dear.</p>
       <p>May the new year bring health, restful nights, long hugs and time of your own to breathe. I am still here, ready to care for you.</p>
       <p class="natal__ass">With love,<strong>Evelyn Aguirre</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- NA IMPRENSA -->
+<section class="imprensa" id="imprensa" aria-label="Evelyn in the press">
+  <div class="imprensa__box">
+    <img src="../images/perfil/perfil.webp" alt="Evelyn Aguirre, massage and color therapist in Cuiabá" width="250" height="250" loading="lazy">
+    <div>
+      <span class="imprensa__selo">In the press · Gazeta Digital, Dec 31, 2026</span>
+      <h2>When the subject was color, the press asked Evelyn</h2>
+      <p>Gazeta Digital, a news site from Cuiabá, Brazil, invited specialists to talk about colors for New Year 2027. Color therapist Evelyn Aguirre explained what each shade symbolizes and where those meanings come from.</p>
+      <blockquote>“Green is nature, life growing.”<cite>Evelyn Aguirre, to Gazeta Digital (translated)</cite></blockquote>
+      <div class="imprensa__links"><a href="https://www.gazetadigital.com.br/editorias/cidades/cores-no-reveillon-2027-veja-o-que-dizem-cromoterapia-taro-e-numerologia/869503" target="_blank" rel="noopener">Read the full story (in Portuguese)</a><a href="cromoterapia">Discover chromotherapy</a></div>
     </div>
   </div>
 </section>

@@ -994,6 +994,20 @@
 .link--empresas:hover .link__icon { background: var(--gold); color: var(--dark); }
 .link--empresas .link__title { color: #F0DFBE; }
 
+/* Na imprensa */
+.imprensa{margin:0 0 18px}
+.imprensa__box{position:relative;overflow:hidden;max-width:1040px;margin:0 auto;background:#FDF8F4;color:#3D1F5A;border-radius:22px;padding:2.2rem 1.2rem 1.5rem;text-align:center}
+.imprensa__box::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:linear-gradient(90deg,#d8433b,#ee8a2f,#f3c93f,#4fa866,#3f86c9,#4b4fa3,#8a4fb0)}
+.imprensa img{display:block;width:100%;max-width:150px;aspect-ratio:1;height:auto;object-fit:cover;object-position:50% 12%;border-radius:50%;border:4px solid #D9B779;margin:0 auto 1.1rem}
+.imprensa__selo{display:block;font-size:.95rem;font-weight:500;color:#6B3F8B;margin:0 0 .5rem}
+.imprensa h2{font-family:var(--serif);font-weight:500;color:#3D1F5A;line-height:1.12;margin:0 0 1rem;font-size:1.85rem;text-wrap:balance}
+.imprensa p{color:#3b2a4d;font-size:1rem;font-weight:400;line-height:1.6;margin:0 0 1rem}
+.imprensa blockquote{margin:0 0 1.5rem;padding:1rem 0 0;border-top:2px solid #D9B779;font-family:var(--serif);font-style:italic;font-size:1.4rem;line-height:1.35;color:#6B3F8B}
+.imprensa blockquote cite{display:block;font-family:var(--sans,inherit);font-style:normal;font-size:.95rem;color:#5b4a6d;margin-top:.35rem}
+.imprensa__links{display:flex;flex-direction:column;gap:.8rem}
+.imprensa__links a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.4rem;border-radius:99px;border:1.5px solid #6B3F8B;color:#6B3F8B;text-decoration:none;font-size:1rem;font-weight:500;text-align:center}
+.imprensa__links a:first-child{background:#6B3F8B;color:#fff}
+.imprensa__links a:focus-visible{outline:3px solid #D9B779;outline-offset:3px}
 /* Mensagem de Ano Novo 2027 (classe .natal reaproveitada) */
 .natal__box{background:linear-gradient(150deg,#3D1F5A,#1c0a22 75%);border:1px solid rgba(217,183,121,.45);border-radius:22px;padding:14px 14px 24px;text-align:center}
 .natal img{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;border-radius:14px}
@@ -1082,6 +1096,20 @@
       <p>Obrigada por cada encontro de 2026. Cada sessão foi uma história que você confiou às minhas mãos, e eu guardo todas com carinho.</p>
       <p>Que o ano novo traga saúde, noites bem dormidas, abraços demorados e um tempo só seu para respirar. Eu sigo aqui, pronta para cuidar de você.</p>
       <p class="natal__ass">Com carinho,<strong>Evelyn Aguirre</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- NA IMPRENSA -->
+<section class="imprensa" id="imprensa" aria-label="Evelyn na imprensa">
+  <div class="imprensa__box">
+    <img src="images/perfil/perfil.webp" alt="Evelyn Aguirre, massoterapeuta e cromoterapeuta em Cuiabá" width="250" height="250" loading="lazy">
+    <div>
+      <span class="imprensa__selo">Na imprensa · Gazeta Digital, 31/12/2026</span>
+      <h2>Quando o assunto é cor, a imprensa ouviu a Evelyn</h2>
+      <p>A Gazeta Digital, de Cuiabá, convidou especialistas para falar das cores no Réveillon 2027. A cromoterapeuta Evelyn Aguirre explicou o que cada tom simboliza e de onde vêm esses significados.</p>
+      <blockquote>“O verde é a natureza, a vida crescendo.”<cite>Evelyn Aguirre, à Gazeta Digital</cite></blockquote>
+      <div class="imprensa__links"><a href="https://www.gazetadigital.com.br/editorias/cidades/cores-no-reveillon-2027-veja-o-que-dizem-cromoterapia-taro-e-numerologia/869503" target="_blank" rel="noopener">Ler a matéria completa</a><a href="cromoterapia">Conhecer a cromoterapia</a></div>
     </div>
   </div>
 </section>
