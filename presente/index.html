@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#3D1F5A">
+<title>Um presente da Evelyn para você</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--noite:#3D1F5A;--roxo:#6B3F8B;--lavanda:#C5A8E0;--creme:#FDF8F4;--ouro:#D9B779;--tinta:#2a1540;--suave:#67537a;--erro:#a8203f}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font:400 18px/1.5 Jost,system-ui,sans-serif;color:var(--tinta);background:var(--creme);overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,.num{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance}h1{font-size:clamp(34px,10vw,42px)}
+button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+.app{min-height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column;background:var(--creme);position:relative;overflow:clip}
+.topo{display:flex;align-items:center;gap:12px;padding:max(12px,env(safe-area-inset-top)) 22px 12px;background:var(--noite);color:#fff;line-height:1.2}
+.topo img{width:52px;height:52px;border-radius:50%;border:2px solid var(--ouro);flex:none}.topo b{display:block;font:700 23px/1.1 "Cormorant Garamond",serif}.topo span{font-size:15px;color:#e2d3f0}
+.tela{flex:1;display:flex;flex-direction:column;gap:18px;padding:24px 22px 18px;text-align:center;animation:entra .28s ease-out}.tela:focus{outline:none}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}}
+.suave{color:var(--suave)}.fim{margin-top:auto;display:grid;gap:8px}
+.bt{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:12px 20px;border:0;border-radius:29px;background:var(--roxo);color:#fff;font-weight:600;font-size:19px;cursor:pointer;text-decoration:none;touch-action:manipulation;transition:transform .12s,background .15s}
+.bt.claro{background:#efe4f8;color:var(--noite)}.bt.claro:hover{background:#e0cdf0}.bt:not(.claro):hover{background:var(--noite)}.bt:active{transform:scale(.98)}
+.link{background:none;border:0;min-height:44px;padding:8px;color:var(--roxo);font-weight:500;text-decoration:underline;text-underline-offset:4px;cursor:pointer;justify-self:center}
+.rasp{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 16px;margin:auto 0}
+.bola{position:relative;width:calc(50% - 8px);max-width:158px;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#efe4f8;display:grid;place-items:center;touch-action:none}
+.bola svg{width:70%}.bola.ok{animation:pula .35s ease-out}@keyframes pula{50%{transform:scale(1.07)}}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;transition:opacity .35s}canvas.fora{opacity:0;pointer-events:none}
+#fala{font-weight:500;min-height:28px}
+.premio{background:var(--noite);color:#fff;border-radius:28px;padding:26px 20px 30px;display:grid;justify-items:center;gap:6px;margin-top:auto;animation:cresce .4s ease-out}@keyframes cresce{from{opacity:0;transform:scale(.86)}}
+.trio{display:flex;gap:8px}.trio svg{width:58px}.num{font-size:104px;line-height:.95;color:var(--ouro);font-variant-numeric:lining-nums}.premio p{font-size:21px}
+label{display:grid;gap:8px;text-align:left;font-weight:500}input{width:100%;min-height:58px;padding:12px 18px;border:2px solid #cdb9df;border-radius:16px;background:#fff;font-size:19px}input:focus{outline:none;border-color:var(--roxo)}input[aria-invalid=true]{border-color:var(--erro)}.erro{color:var(--erro);font-size:16px}
+.vale{border-radius:28px;background:var(--noite);color:#fff;overflow:hidden}.vale .a{padding:20px 18px 16px}.vale .num{font-size:72px}
+.vale .b{background:#efe4f8;color:var(--tinta);padding:16px 18px 18px;border-top:3px dashed var(--noite);display:grid;gap:2px}.vale code{font:600 28px Jost;letter-spacing:.1em}
+.flor{width:120px;margin:6px auto 0}
+.chuva{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:5}.petala{position:absolute;top:-30px;width:15px;height:23px;border-radius:80% 10% 80% 10%;background:var(--lavanda);animation:cai 2.6s ease-in forwards}.petala:nth-child(3n){background:var(--ouro)}
+@keyframes cai{to{transform:translate(var(--x),105vh) rotate(var(--r))}}
+.pe{padding:12px 22px max(16px,env(safe-area-inset-bottom));font-size:14px;text-align:center;color:var(--suave)}.pe a{color:var(--roxo);font-weight:500}
+@media(min-width:900px){body{min-height:100dvh;background:#e9dcf4}
+main{width:400px;margin:auto;padding:30px 0}
+.app{min-height:0;margin:0;max-width:none;height:min(820px,calc(100dvh - 60px));border-radius:40px;border:10px solid #1A0D2E;overflow:hidden auto;scrollbar-width:none}h1{font-size:36px}.bola{max-width:140px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lotus" viewBox="0 0 120 92"><g stroke="#3D1F5A" stroke-width="2" stroke-linejoin="round"><path d="M60 78C34 82 10 68 4 44c20-4 42 8 56 34zM60 78c26 4 50-10 56-34-20-4-42 8-56 34z" fill="#9B6BBF"/><path d="M60 78C38 70 24 46 28 20c20 8 32 32 32 58zM60 78c22-8 36-32 32-58-20 8-32 32-32 58z" fill="#C5A8E0"/><path d="M60 78C44 60 44 26 60 6c16 20 16 54 0 72z" fill="#F3EAFA"/></g><path d="M36 87h48" stroke="#D9B779" stroke-width="4" stroke-linecap="round"/></symbol></svg>
+<main><div class="app" id="app"><header class="topo"><img src="/presente/evelyn.jpg" width="52" height="52" alt=""><div><b>Evelyn Aguirre</b><span>Massoterapeuta Integrativa e Oncológica</span></div></header>
+
+<section class="tela" id="t1" tabindex="-1"><div><h1 id="tit">Raspe e veja seu presente</h1><p class="suave" id="sub" style="margin-top:8px">Encontre as três flores de lótus.</p></div>
+<div class="rasp" id="rasp"><div class="bola"><svg viewBox="0 0 120 92" aria-hidden="true"><use href="#lotus"/></svg><canvas aria-hidden="true"></canvas></div><div class="bola"><svg viewBox="0 0 120 92" aria-hidden="true"><use href="#lotus"/></svg><canvas aria-hidden="true"></canvas></div><div class="bola"><svg viewBox="0 0 120 92" aria-hidden="true"><use href="#lotus"/></svg><canvas aria-hidden="true"></canvas></div></div>
+<div class="premio" id="premio" hidden><div class="trio" aria-hidden="true"><svg viewBox="0 0 120 92"><use href="#lotus"/></svg><svg viewBox="0 0 120 92"><use href="#lotus"/></svg><svg viewBox="0 0 120 92"><use href="#lotus"/></svg></div><div class="num pct"></div><p>de desconto na sua próxima sessão</p></div>
+<p id="fala" role="status"></p>
+<div class="fim"><button class="bt" id="b1" hidden>Quero meu desconto</button><button class="link" id="rev">Revelar sem raspar</button><button class="link" id="ja" hidden>Ver o vale que já ganhei</button></div></section>
+
+<section class="tela" id="t2" tabindex="-1" hidden><div><h1>Em nome de quem eu guardo?</h1><p class="suave" style="margin-top:8px">É só isso, sem cadastro.</p></div>
+<form id="f" novalidate style="display:contents"><label>Seu nome<input id="nome" autocomplete="given-name" maxlength="40" aria-describedby="e1"><span class="erro" id="e1" role="alert"></span></label><div class="fim"><button class="bt">Continuar</button></div></form></section>
+
+<section class="tela" id="t3" tabindex="-1" hidden><h1>Seu desconto está guardado</h1>
+<div class="vale"><div class="a"><span id="dono"></span><div class="num pct"></div><span>de desconto na próxima sessão</span></div><div class="b"><code id="cod"></code><span>Válido até <b id="ate"></b></span></div></div>
+<p class="suave">Me envie pelo WhatsApp para validar. Depois é só usar na próxima sessão, uma vez.</p>
+<div class="fim"><a class="bt" id="wa" target="_blank" rel="noopener">Validar com a Evelyn</a></div></section>
+
+<section class="tela" id="t4" tabindex="-1" hidden><svg class="flor" viewBox="0 0 120 92" aria-hidden="true"><use href="#lotus"/></svg><div><h1>Como foi sua sessão?</h1><p class="suave" style="margin-top:10px">Me conta no Google, com as suas palavras? Leva um minutinho. Seu desconto já é seu, avaliando ou não.</p></div>
+<div class="fim"><a class="bt" id="goo" href="https://g.page/r/CQUncSEAhAFrEBl/review" target="_blank" rel="noopener">Avaliar no Google</a><button class="bt claro" id="b4">Ver meu vale</button></div></section>
+
+<footer class="pe">Desenvolvido por <a href="https://zebubit.com.br" target="_blank" rel="noopener">Zebubit Assessoria</a></footer></div></main>
+<script>
+// Ajustes da campanha
+const DESCONTO='10%',DIAS=30,ZAP='5565981232651';
+const $=i=>document.getElementById(i),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.pct').forEach(e=>e.textContent=DESCONTO);
+// O vale fica guardado só no celular da pessoa. No mesmo dia, escanear de novo mostra o mesmo vale.
+const dia=d=>new Date(d).toLocaleDateString('pt-BR');
+let vale=null;try{vale=JSON.parse(localStorage.getItem('vale-evelyn'))}catch{}
+if(vale&&!(vale.fim>Date.now()))vale=null;
+function novoVale(nome){const L='ABCDEFGHJKMNPQRSTUVWXYZ23456789';vale={nome,desconto:DESCONTO,codigo:'EVE-'+[...crypto.getRandomValues(new Uint8Array(5))].map(n=>L[n%L.length]).join(''),inicio:Date.now(),fim:Date.now()+DIAS*864e5};try{localStorage.setItem('vale-evelyn',JSON.stringify(vale))}catch{}}
+function mostraVale(){$('dono').textContent=`Vale de ${vale.nome}`;$('cod').textContent=vale.codigo;$('ate').textContent=dia(vale.fim);document.querySelector('#t3 .pct').textContent=vale.desconto;
+ $('wa').href=`https://wa.me/${ZAP}?text=`+encodeURIComponent(`Oi, Evelyn! Sou ${vale.nome} e ganhei ${vale.desconto} de desconto na próxima sessão. Meu código é ${vale.codigo}, válido até ${dia(vale.fim)}.`)}
+function ir(n){document.querySelector('.chuva')?.remove();for(let i=1;i<5;i++)$('t'+i).hidden=i!==n;scrollTo(0,0);$('app').scrollTop=0;$('t'+n).focus({preventScroll:true})}
+const bolas=[...document.querySelectorAll('.bola')].map(el=>({el,cv:el.querySelector('canvas'),ok:false,ult:null,n:0}));
+function foil(b){const w=b.el.clientWidth,d=Math.min(devicePixelRatio||1,2),c=b.c=b.cv.getContext('2d',{willReadFrequently:true});b.cv.width=b.cv.height=w*d;c.setTransform(d,0,0,d,0,0);
+ const g=c.createLinearGradient(0,0,w,w);[[0,'#c79f58'],[.3,'#f1ddb0'],[.5,'#D9B779'],[.72,'#f5e6c4'],[1,'#c0954c']].forEach(x=>g.addColorStop(...x));c.fillStyle=g;c.fillRect(0,0,w,w);
+ c.strokeStyle='#3D1F5A55';c.lineWidth=1.5;c.beginPath();c.arc(w/2,w/2,w*.43,0,7);c.stroke();c.fillStyle='#3D1F5A';c.textAlign='center';c.textBaseline='middle';c.font=`700 ${Math.round(w*.2)}px "Cormorant Garamond",serif`;c.fillText('Raspe',w/2,w/2)}
+bolas.forEach(foil);document.fonts.load('700 30px "Cormorant Garamond"').then(()=>bolas.forEach(b=>b.n||b.ok||foil(b)));
+function risca(b,e){const r=b.cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,c=b.c;c.globalCompositeOperation='destination-out';c.strokeStyle='#000';c.lineWidth=r.width*.27;c.lineCap=c.lineJoin='round';c.beginPath();c.moveTo(...(b.ult||[x-.1,y]));c.lineTo(x,y);c.stroke();b.ult=[x,y];if(++b.n%6===0)mede(b)}
+// 36% do quadrado é quase metade do círculo visível
+function mede(b){if(b.ok)return;const p=b.c.getImageData(0,0,b.cv.width,b.cv.height).data;let v=0,t=0;for(let i=3;i<p.length;i+=212){t++;if(p[i]<40)v++}if(v/t>.36)abre(b)}
+function abre(b){if(b.ok)return;b.ok=true;b.cv.classList.add('fora');b.el.classList.add('ok');const q=bolas.filter(x=>x.ok).length;navigator.vibrate?.(q<3?25:[40,50,90]);
+ $('fala').textContent=['','Uma flor! Faltam duas.','Duas flores! Só falta uma.','Três flores!'][q];if(q===3){$('rev').hidden=true;setTimeout(ganhou,calmo?0:750)}}
+bolas.forEach(b=>{b.cv.onpointerdown=e=>{if(b.ok)return;b.cv.setPointerCapture(e.pointerId);b.ult=null;risca(b,e)};b.cv.onpointermove=e=>{if(!b.ok&&b.ult)risca(b,e)};b.cv.onpointerup=b.cv.onpointercancel=()=>{if(b.ult)mede(b);b.ult=null}});
+function ganhou(){$('rasp').hidden=true;$('sub').hidden=true;$('premio').hidden=false;$('tit').textContent='Você ganhou!';$('fala').textContent='Um presente meu para você voltar logo.';$('b1').hidden=false;
+ if(calmo)return;const ch=document.createElement('div');ch.className='chuva';$('app').append(ch);setTimeout(()=>ch.remove(),3500);for(let i=0;i<26;i++){const p=document.createElement('i');p.className='petala';p.style.cssText=`left:${Math.random()*96}%;animation-delay:${Math.random()*.7}s;--x:${Math.random()*80-40}px;--r:${Math.random()*500}deg`;ch.append(p)}}
+$('rev').onclick=()=>{$('rev').hidden=true;bolas.filter(b=>!b.ok).forEach((b,i)=>setTimeout(()=>abre(b),i*550))};
+$('b1').onclick=()=>{ir(2);$('nome').focus({preventScroll:true})};
+$('nome').oninput=()=>{$('e1').textContent='';$('nome').removeAttribute('aria-invalid')};
+$('f').onsubmit=e=>{e.preventDefault();const n=$('nome').value.trim(),ok=n.length>1;$('e1').textContent=ok?'':'Escreva o seu nome.';$('nome').setAttribute('aria-invalid',!ok);if(!ok)return $('nome').focus();
+ novoVale(n);mostraVale();ir(4)};
+// quem volta do Google já encontra o vale na tela
+$('goo').onclick=()=>setTimeout(()=>ir(3),500);$('b4').onclick=()=>ir(3);
+if(vale){mostraVale();if(dia(vale.inicio)===dia(Date.now()))ir(3);else{$('ja').hidden=false;$('ja').onclick=()=>ir(3)}}
+</script></body></html>
